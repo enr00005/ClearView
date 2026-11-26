@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clear View — See Through the Ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--surface:#fff;--ink:#1d2b26;--muted:#5d6b65;--accent:#0f6b57;--accent2:#c2512d;--line:#e4dccd;--soft:#efe8da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a18;--surface:#1c2623;--ink:#eef0ea;--muted:#a0aea8;--accent:#4fc3a1;--accent2:#ef8a63;--line:#2e3b37;--soft:#222e2a}}
+:root[data-theme="dark"]{--bg:#141a18;--surface:#1c2623;--ink:#eef0ea;--muted:#a0aea8;--accent:#4fc3a1;--accent2:#ef8a63;--line:#2e3b37;--soft:#222e2a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 5vw}
+nav b{font-family:Fraunces,Georgia,serif;font-size:1.2rem}nav b i{color:var(--accent);font-style:normal}
+nav div{display:flex;gap:22px;font-size:.9rem}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent)}
+@media(max-width:640px){nav div a:nth-child(n+3){display:none}}
+section{padding:80px 5vw;max-width:1080px;margin:auto}
+.eyebrow{color:var(--accent2);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.hero{padding-top:90px;text-align:center}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.6rem);max-width:15ch;margin:0 auto 22px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p{max-width:56ch;margin:0 auto 32px;color:var(--muted);font-size:1.12rem}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);padding:13px 28px;border-radius:99px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:60px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left}
+.stat b{font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--accent2);display:block}
+.stat span{color:var(--muted);font-size:.92rem}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:14px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 36px}
+.decoder{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:780px){.decoder{grid-template-columns:1fr}}
+.ad{background:linear-gradient(135deg,#2a1f3d,#7a2e4d 60%,#c2512d);border-radius:20px;padding:28px;color:#fff;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.ad small{opacity:.75;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.hot{background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.55);color:#fff;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;transition:.2s}
+.hot:hover,.hot.on{background:#fff;color:#2a1f3d;border-style:solid}
+.hot.big{font-family:Fraunces,Georgia,serif;font-size:1.35rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.panel h3{font-size:1.4rem;margin:6px 0 10px}.panel p{color:var(--muted);margin:0 0 14px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:600}
+.check{border-left:3px solid var(--accent);padding-left:14px;color:var(--ink)!important}
+.techs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tech{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.tech h3{font-size:1.2rem;margin-bottom:8px}.tech p{margin:0;color:var(--muted);font-size:.95rem}
+.tech .n{color:var(--accent2);font-family:Fraunces,Georgia,serif;font-size:1.6rem}
+.facts{background:var(--soft);border-radius:28px;max-width:none;margin:0 3vw;padding:70px 4vw}
+.facts>*{max-width:1000px;margin-left:auto;margin-right:auto}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.fact{background:var(--surface);border-radius:16px;padding:22px}.fact h3{font-size:1.1rem;margin-bottom:6px;color:var(--accent2)}.fact p{margin:0;font-size:.95rem;color:var(--muted)}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,44px);max-width:720px}
+.bar{height:6px;background:var(--soft);border-radius:9px;margin-bottom:22px}.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;width:0;transition:.4s}
+.q{font-family:Fraunces,Georgia,serif;font-size:1.4rem;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:var(--accent);color:var(--bg);border-color:var(--accent)}.opt.no{border-color:var(--accent2);color:var(--accent2)}
+.why{background:var(--soft);border-radius:12px;padding:14px;margin:14px 0;font-size:.94rem}
+.pledge{text-align:center}.pledge ul{list-style:none;padding:0;max-width:520px;margin:24px auto;text-align:left}
+.pledge li{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:12px;align-items:center}
+.pledge li::before{content:"";width:20px;height:20px;border:2px solid var(--accent);border-radius:50%;flex:none}
+.pledge li.on::before{background:var(--accent);box-shadow:inset 0 0 0 3px var(--bg)}
+#pmsg{color:var(--accent);font-weight:600;min-height:1.6em}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:24px;max-width:760px;overflow:hidden}
+.msgs{height:380px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:85%;padding:12px 16px;border-radius:16px;white-space:pre-wrap;font-size:.96rem}
+.m.a{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--accent);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
+.chip{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.cin{display:flex;gap:10px;border-top:1px solid var(--line);padding:14px}
+.cin input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:12px 18px;font:inherit}
+.cin input:focus{outline:2px solid var(--accent)}
+.cin .btn{padding:10px 22px}.cin .btn:disabled,.cin input:disabled{opacity:.5;cursor:not-allowed}
+#cnote{color:var(--muted);font-size:.82rem;padding:0 22px 14px}
+.scanbox{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);max-width:760px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.drop{display:block;width:100%;border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted);cursor:pointer}.drop:hover{border-color:var(--accent);color:var(--accent)}
+#sprev{max-width:100%;max-height:300px;border-radius:12px;border:1px solid var(--line)}
+#sstat{color:var(--muted);font-size:.9rem}#sres{margin-top:28px;display:grid;gap:18px;max-width:760px}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}.rc h3{font-size:1.2rem;margin-bottom:10px}
+.fr{margin-bottom:16px}.fr:last-child{margin-bottom:0}.fh{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.95rem}
+.fb{height:8px;background:var(--soft);border-radius:9px;margin:6px 0}.fb i{display:block;height:100%;border-radius:9px;background:var(--accent2)}
+.pill{font-size:.72rem;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}.pill.detected{background:var(--accent2);color:#fff}.pill.possible,.pill.needs_verification{background:#e8b94a;color:#2b2200}
+.fr p{margin:2px 0;font-size:.9rem;color:var(--muted)}.chipset{display:flex;flex-wrap:wrap;gap:8px}.chipset span{background:var(--soft);color:var(--accent);padding:5px 14px;border-radius:99px;font-size:.85rem;font-weight:600}
+.rc ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 5vw 60px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><b>Clear<i>View</i></b><div><a href="#decode">Decode an ad</a><a href="#tricks">Techniques</a><a href="#facts">Facts</a><a href="#quiz">Quiz</a><a href="#scan">Scanner</a><a href="#ask">Ask Clear</a><a href="#pledge">Pledge</a></div></nav>
+
+<section class="hero">
+<div class="eyebrow">A media literacy project for students</div>
+<h1>A famous face is not a <em>safety label.</em></h1>
+<p>When celebrities promote products like pan masala, it can feel like approval. Clear View helps you slow down, spot the persuasion at work, and check the facts before you decide.</p>
+<a class="btn" href="#decode">Decode an ad</a><a class="btn ghost" href="#quiz">Take the quiz</a>
+<div class="stats">
+<div class="stat"><b>Trust</b><span>Teens often link a admired person with “must be okay”.</span></div>
+<div class="stat"><b>Years</b><span>Harm from chewing products builds slowly, often unseen at first.</span></div>
+<div class="stat"><b>Choice</b><span>Informed students make better decisions, and influence friends.</span></div>
+</div>
+</section>
+
+<section id="decode">
+<div class="eyebrow">Interactive ad decoder</div>
+<h2>Tap each part of the ad.</h2>
+<p class="lead">This is a made-up ad, built from tricks commonly used in real ones. Tap the highlighted parts to see what each is designed to make you feel.</p>
+<div class="decoder">
+<div class="ad">
+<small>Sample ad · fictional product</small>
+<button class="hot" data-k="0">★ A famous actor smiles, holding the pack</button>
+<button class="hot big" data-k="1">“Taste of Royalty.”</button>
+<button class="hot" data-k="2">Friends laughing at a party, slow-motion</button>
+<button class="hot" data-k="3">Tiny text at the bottom: “Product contains areca nut…”</button>
+</div>
+<div class="panel" id="dpanel"></div>
+</div>
+</section>
+
+<section id="tricks">
+<div class="eyebrow">Persuasion playbook</div>
+<h2>Six techniques to spot.</h2>
+<p class="lead">Once you can name a technique, it loses much of its power over you.</p>
+<div class="techs">
+<div class="tech"><div class="n">01</div><h3>Celebrity halo</h3><p>Admiration for a person is transferred to the product. Fame says nothing about safety.</p></div>
+<div class="tech"><div class="n">02</div><h3>Lifestyle association</h3><p>The ad sells friendship, success or fun, never the actual effects of the product.</p></div>
+<div class="tech"><div class="n">03</div><h3>Surrogate advertising</h3><p>A brand is promoted through a similar-looking product, keeping the name familiar.</p></div>
+<div class="tech"><div class="n">04</div><h3>Bandwagon</h3><p>“Everyone is using it.” Belonging is a powerful need, especially in teenage years.</p></div>
+<div class="tech"><div class="n">05</div><h3>Emotional music &amp; visuals</h3><p>Slow motion, golden light and upbeat songs build good feelings that bypass thinking.</p></div>
+<div class="tech"><div class="n">06</div><h3>Buried disclaimers</h3><p>Warnings are present but small, fast or easy to miss. Look for what is hard to read.</p></div>
+</div>
+</section>
+
+<section id="facts" class="facts">
+<div class="eyebrow">What the evidence says</div>
+<h2>The facts behind the glamour.</h2>
+<p class="lead">Summarised from major public health bodies. Always confirm with a doctor or official sources.</p>
+<div class="fgrid">
+<div class="fact"><h3>Cancer risk</h3><p>The WHO’s cancer agency (IARC) classifies areca nut and smokeless tobacco as carcinogenic to humans, linked to cancers of the mouth and throat.</p></div>
+<div class="fact"><h3>Mouth damage</h3><p>Regular chewing is associated with oral submucous fibrosis, a condition that stiffens the cheeks and makes opening the mouth painful.</p></div>
+<div class="fact"><h3>Addiction</h3><p>Tobacco-containing products deliver nicotine, which is highly addictive. Starting young makes quitting harder.</p></div>
+<div class="fact"><h3>Slow and silent</h3><p>White or red patches, soreness and stained teeth can appear long before serious disease is diagnosed.</p></div>
+<div class="fact"><h3>Not “just mouth freshener”</h3><p>Words like “mouth freshener” or “elaichi” do not change what the product contains. Read the ingredients.</p></div>
+<div class="fact"><h3>Help exists</h3><p>Doctors, school counsellors and the national tobacco quitline can support anyone who wants to stop.</p></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="eyebrow">Test yourself</div>
+<h2>Media literacy quiz.</h2>
+<p class="lead">Fifteen questions, shuffled each time you try. No pressure, you will learn something from each answer.</p>
+<div class="quiz" id="quizbox"></div>
+</section>
+
+<section id="scan">
+<div class="eyebrow">AI Ad Scanner</div>
+<h2>Upload an ad. See how it persuades.</h2>
+<p class="lead">Upload a screenshot of an advertisement. Clear reads the text, studies the image and shows the persuasion techniques it may be using. It never says a product is safe or unsafe, it helps you ask better questions.</p>
+<div class="scanbox">
+<label class="drop"><input type="file" id="sfile" accept="image/*" hidden><span id="dtxt">Tap to choose an ad screenshot (JPG, PNG, WebP)</span></label>
+<img id="sprev" alt="Ad preview" hidden>
+<button class="btn" id="sbtn" disabled>Scan this ad</button>
+<div id="sstat">Please don\u2019t upload photos of people you know or personal documents.</div>
+</div>
+<div id="sres"></div>
+</section>
+
+<section id="ask">
+<div class="eyebrow">Talk it through</div>
+<h2>Ask Clear, your AI guide.</h2>
+<p class="lead">Curious about an ad you saw, a health fact, or how to say no to a friend? Ask anything on these topics. You can even paste the words of an ad and Clear will break down how it persuades.</p>
+<div class="chat">
+<div class="msgs" id="msgs"><div class="m a">Hi, I’m Clear. I can help you analyse ads, explain persuasion tricks, share facts about the health risks of pan masala and similar products, and talk through peer pressure. What would you like to explore?</div></div>
+<div class="chips" id="chips">
+<button class="chip">Why do celebrities promote these products?</button>
+<button class="chip">What are the long-term health risks?</button>
+<button class="chip">How do I say no to friends?</button>
+<button class="chip">Is pan masala without tobacco safe?</button>
+</div>
+<div id="cnote">Connecting…</div>
+<form class="cin" id="cform"><input id="cinput" placeholder="Type your question…" autocomplete="off" disabled><button class="btn" id="csend" disabled>Send</button></form>
+</div>
+</section>
+
+<section id="pledge" class="pledge">
+<div class="eyebrow">Make it personal</div>
+<h2>Take the Clear View pledge.</h2>
+<p class="lead" style="margin:0 auto">Tap each commitment you agree with.</p>
+<ul id="plist">
+<li>I will ask “what is this ad really selling?”</li>
+<li>I will check facts from health sources, not endorsements.</li>
+<li>I will share what I learned with a friend or sibling.</li>
+<li>I will support classmates who choose to say no.</li>
+</ul>
+<div id="pmsg"></div>
+</section>
+
+<footer>Clear View is an educational awareness project. It does not provide medical advice. If you or someone you know wants to quit tobacco, talk to a doctor or school counsellor.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+var D=[
+{t:"Celebrity halo",p:"Your brain links the star’s likeability to the product. The ad never claims the product is safe, it just lets you feel it.",c:"Ask: is this person a doctor or health expert? Are they paid to appear?"},
+{t:"Aspirational slogan",p:"“Royalty” sells status and identity. Words like this replace facts about ingredients and effects.",c:"Ask: what does this slogan actually tell me about what is inside?"},
+{t:"Social belonging",p:"Laughing friends suggest that using the product makes you accepted. Teens are especially responsive to this cue.",c:"Ask: do real friendships depend on a product?"},
+{t:"Buried disclaimer",p:"The risk is mentioned, but in tiny type that disappears in seconds. The design makes sure the feeling is remembered, not the warning.",c:"Ask: why is the most important information the hardest to read?"}];
+var hs=document.querySelectorAll(".hot"),dp=document.getElementById("dpanel");
+function show(i){hs.forEach(function(h,j){h.classList.toggle("on",i===j)});var d=D[i];dp.innerHTML='<span class="tag">Technique</span><h3>'+d.t+'</h3><p>'+d.p+'</p><p class="check">'+d.c+'</p>'}
+hs.forEach(function(h){h.addEventListener("click",function(){show(+h.dataset.k)})});
+dp.innerHTML='<span class="tag">Start here</span><h3>Pick any highlighted part.</h3><p>Each one hides a persuasion technique. Tap to reveal it.</p>';
+
+var Q=[
+{q:"A film star appears in a pan masala ad. What does this tell you about the product\u2019s safety?",o:["It has been medically approved","Nothing, fame is not health evidence","It must be low risk"],a:1,w:"Celebrities are hired for reach and trust, not for health expertise."},
+{q:"A brand sells \u201cmouth freshener\u201d under the same name and logo as its pan masala. This is called\u2026",o:["Surrogate advertising","Public service messaging","Clinical testing"],a:0,w:"Surrogate ads keep a banned or restricted product\u2019s brand alive in people\u2019s minds."},
+{q:"Which health problem is linked to regular chewing of areca nut and tobacco products?",o:["Short-sightedness","Common cold","Oral submucous fibrosis and oral cancer"],a:2,w:"Both are well documented, and they often develop gradually over years."},
+{q:"Why might a health warning be shown in very small text?",o:["There is no more space","To make the feeling stronger than the facts","Regulations forbid larger text"],a:1,w:"Design choices shape what you notice. Always look for what is hard to see."},
+{q:"A friend says \u201ceveryone in our group does it\u201d. Which technique is this?",o:["Expert opinion","Scientific evidence","Bandwagon pressure"],a:2,w:"Bandwagon appeals use belonging to push choices. Saying no is a strong, common choice too."},
+{q:"An ad shows a popular sports star celebrating a win while holding a product. What is the ad linking the product with?",o:["Medical approval","Success and admiration","Laboratory testing"],a:1,w:"This is association, not evidence. A win on the field says nothing about what a product does to your body."},
+{q:"Which could be an early warning sign of harm in the mouth?",o:["White or red patches, or a burning feeling with spicy food","Sneezing in dusty places","Feeling hungry before lunch"],a:0,w:"Patches, soreness and burning can appear early. Anyone who notices them should see a doctor or dentist."},
+{q:"Which body classifies areca nut and smokeless tobacco as carcinogenic to humans?",o:["Advertising agencies","The WHO\u2019s cancer research agency (IARC)","Local shop owners"],a:1,w:"IARC is part of the World Health Organization and reviews the evidence on what causes cancer."},
+{q:"Why is nicotine in tobacco products a problem?",o:["It strengthens teeth","It cures stress for good","It is addictive and makes the body crave more"],a:2,w:"Nicotine creates dependence. The younger someone starts, the harder quitting tends to be."},
+{q:"You see a new ad. What is the best first question to ask?",o:["What is this ad really selling, and what does it leave out?","Which actor looks happiest?","How catchy is the song?"],a:0,w:"Asking what is left out helps you notice hidden risks and missing facts."},
+{q:"A pack says \u201cmouth freshener\u201d and \u201celaichi flavour\u201d. What is the smart move?",o:["Assume it is harmless","Read the ingredients and warnings","Trust the bright packaging"],a:1,w:"Marketing words and flavours do not change what is actually inside."},
+{q:"A friend offers you a pouch and says \u201cjust try once\u201d. Which reply is strongest?",o:["Take it and hold it so they stop asking","Give a long excuse that invites debate","A calm, short \u201cNo thanks, I\u2019m good.\u201d"],a:2,w:"Short, calm and repeated works best. You do not owe anyone a long explanation."},
+{q:"Why do ads so often show happy groups of friends?",o:["Belonging feels good, and the ad links that feeling to the product","The product helps you make friends","Laws require group scenes"],a:0,w:"Ads sell feelings. Real friendships do not depend on a product."},
+{q:"Which source is best for facts about the health effects of these products?",o:["An influencer\u2019s reel","The product\u2019s own advertisement","Doctors and public health bodies such as the WHO"],a:2,w:"Reliable health information comes from people and groups with no profit from the product."},
+{q:"Someone you know wants to quit. What helps most?",o:["Encourage them to talk to a doctor or counsellor, and support them kindly","Tease them about it","Tell them it is too late"],a:0,w:"Kindness and professional help make quitting more likely. Shame usually makes it harder."}];
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+Q=shuffle(Q);
+var qi=0,sc=0,qb=document.getElementById("quizbox");
+function render(){
+if(qi>=Q.length){var pc=sc/Q.length,m=pc>=0.8?"Sharp eyes! You see through the ads.":pc>=0.5?"Good start. Revisit the techniques and try again.":"Every expert starts somewhere. Review the playbook and retry.";
+qb.innerHTML='<div class="bar"><i style="width:100%"></i></div><div class="q">You scored '+sc+' / '+Q.length+'</div><p>'+m+'</p><button class="btn" id="re">Try again</button>';
+document.getElementById("re").onclick=function(){qi=0;sc=0;Q=shuffle(Q);render()};return}
+var x=Q[qi];
+qb.innerHTML='<div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><span class="tag" style="margin-bottom:12px">Question '+(qi+1)+' of '+Q.length+'</span><div class="q">'+x.q+'</div>'+x.o.map(function(t,i){return '<button class="opt" data-i="'+i+'">'+t+'</button>'}).join("")+'<div id="fb"></div>';
+qb.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+var i=+b.dataset.i;qb.querySelectorAll(".opt").forEach(function(o){o.disabled=true});
+qb.querySelectorAll(".opt")[x.a].classList.add("ok");if(i!==x.a)b.classList.add("no");else sc++;
+document.getElementById("fb").innerHTML='<div class="why">'+x.w+'</div><button class="btn" id="nx">'+(qi===Q.length-1?"See score":"Next")+'</button>';
+document.getElementById("nx").onclick=function(){qi++;render()}}})}
+render();
+
+var lis=document.querySelectorAll("#plist li"),pm=document.getElementById("pmsg");
+lis.forEach(function(l){l.onclick=function(){l.classList.toggle("on");var n=document.querySelectorAll("#plist li.on").length;pm.textContent=n===lis.length?"Pledge complete. Thank you for choosing to look closer.":n+" of "+lis.length+" committed"}});
+var API_URL="ADD_YOUR_SCRIPT_URL_HERE";
+var H=[],busy=false,mg=document.getElementById("msgs"),ci=document.getElementById("cinput"),cs=document.getElementById("csend"),cn=document.getElementById("cnote");
+function add(c,t){var d=document.createElement("div");d.className="m "+c;d.textContent=t;mg.appendChild(d);mg.scrollTop=mg.scrollHeight;return d}
+function send(t){t=t.trim();if(!t||busy)return;busy=true;ci.value="";cs.disabled=true;document.getElementById("chips").style.display="none";
+add("u",t);H.push({role:"user",content:t});var el=add("a","Thinking…");
+function done(){busy=false;cs.disabled=false;mg.scrollTop=mg.scrollHeight}
+fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({messages:H.slice(-8)})})
+.then(function(r){return r.json()})
+.then(function(d){if(d.error)throw new Error(d.error);el.textContent=d.reply;H.push({role:"assistant",content:d.reply});done()})
+.catch(function(e){el.textContent=e&&e.message==="busy"?"Lots of questions at once. Please wait a moment and try again.":"Sorry, Clear couldn’t reply just now. Details: "+(e&&e.message?e.message:"unknown error");H.pop();done()})}
+document.getElementById("cform").addEventListener("submit",function(e){e.preventDefault();send(ci.value)});
+document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){send(b.textContent)})});
+if(API_URL.indexOf("http")===0){ci.disabled=false;cs.disabled=false;cn.textContent="Clear is an AI and can make mistakes. For medical concerns, please talk to a doctor."}
+else{cn.textContent="Chat is not connected yet. Add your Apps Script web app URL to API_URL in the code."}
+
+var CATS={celebrity_influence:"Celebrity influence",emotional_manipulation:"Emotional manipulation",hidden_disclaimer:"Hidden disclaimers",misleading_claims:"Misleading claims",marketing_techniques:"Marketing techniques"};
+var LBL={detected:"Detected",possible:"Possible",not_found:"Not found",needs_verification:"Needs verification"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+var sImg=null,sf=document.getElementById("sfile"),sb=document.getElementById("sbtn"),ss=document.getElementById("sstat"),sp=document.getElementById("sprev"),sr=document.getElementById("sres");
+sf.addEventListener("change",function(){var f=sf.files[0];if(!f)return;
+if(!/^image\//.test(f.type)){ss.textContent="Please choose an image file.";return}
+var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+var k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);var u=c.toDataURL("image/jpeg",0.82);
+sImg={url:u,data:u.split(",")[1]};sp.src=u;sp.hidden=false;sb.disabled=API_URL.indexOf("http")!==0;sr.innerHTML="";document.getElementById("dtxt").textContent=f.name;ss.textContent="Ready to scan."};
+im.src=fr.result};fr.readAsDataURL(f)});
+sb.addEventListener("click",async function(){
+if(!sImg||sb.disabled)return;sb.disabled=true;sr.innerHTML="";var ocr="";
+try{if(window.Tesseract){ss.textContent="Reading the text in the ad\u2026";var r=await Tesseract.recognize(sImg.url,"eng");ocr=r.data.text||""}}catch(e){}
+ss.textContent="Clear is studying the ad\u2026 this can take 10 to 20 seconds.";
+try{var res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"scan",image:sImg.data,mime:"image/jpeg",ocr:ocr})});
+var d=await res.json();if(d.error)throw new Error(d.error);showScan(d.result);ss.textContent="Done. Scroll down for the breakdown."}
+catch(e){ss.textContent=e.message==="busy"?"Lots of scans right now. Please wait a minute and try again.":"Sorry, the scan did not work. Details: "+e.message}
+sb.disabled=false});
+function showScan(r){
+if(r.is_advertisement===false){sr.innerHTML='<div class="rc"><h3>This does not look like an advertisement</h3><p>'+esc(r.summary)+'</p></div>';return}
+var h='<div class="rc"><span class="tag">'+esc(r.product_type||"Advertisement")+'</span><h3>What this ad is doing</h3><p>'+esc(r.summary)+'</p></div>';
+h+='<div class="rc"><h3>Visual breakdown</h3>'+(r.findings||[]).map(function(f){var n=Math.max(0,Math.min(10,+f.intensity||0));
+return '<div class="fr"><div class="fh"><span>'+esc(CATS[f.category]||f.category)+'</span><span class="pill '+esc(f.status)+'">'+esc(LBL[f.status]||f.status)+'</span></div><div class="fb"><i style="width:'+n*10+'%"></i></div><p><b>Evidence:</b> '+esc(f.evidence)+'</p><p>'+esc(f.explanation)+'</p></div>'}).join("")+'</div>';
+if((r.techniques||[]).length)h+='<div class="rc"><h3>Techniques spotted</h3><div class="chipset">'+r.techniques.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div></div>';
+if((r.claims_to_verify||[]).length)h+='<div class="rc"><h3>Claims to verify</h3><ul>'+r.claims_to_verify.map(function(c){return '<li><b>'+esc(c.claim)+'</b> \u2014 '+esc(c.why)+'</li>'}).join("")+'</ul></div>';
+if((r.references||[]).length)h+='<div class="rc"><h3>Fact check reference</h3><ul>'+r.references.map(function(c){return '<li><b>'+esc(c.title)+':</b> '+esc(c.note)+'</li>'}).join("")+'</ul></div>';
+h+='<div class="rc"><h3>Clear\u2019s explanation</h3><p>'+esc(r.explanation)+'</p>'+((r.questions_to_ask||[]).length?'<p class="check"><b>Ask yourself:</b></p><ul>'+r.questions_to_ask.map(function(q){return '<li>'+esc(q)+'</li>'}).join("")+'</ul>':'')+'<p style="font-size:.82rem;color:var(--muted)">This is an AI explanation of possible persuasion techniques. It is not a safety verdict and can contain mistakes.</p></div>';
+sr.innerHTML=h;sr.scrollIntoView({behavior:"smooth",block:"start"})}
+</script>
+</body>
+</html>
